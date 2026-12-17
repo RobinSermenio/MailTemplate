@@ -16,10 +16,17 @@ body {
 .paso { display: none; }
 .paso.activo { display: block; }
 
+.logo-tegra {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 0 12px 0;
+}
+
 .titulo {
   font-size: 18px;
   font-weight: 600;
-  color: #1f4e79;
+  color: #A12A2A;
   margin: 0 0 4px 0;
 }
 
@@ -34,7 +41,7 @@ body {
 
 .tarjeta-plantilla {
   border: 1px solid #d2d0ce;
-  border-left: 4px solid #1f4e79;
+  border-left: 4px solid #A12A2A;
   border-radius: 4px;
   background: #ffffff;
   padding: 12px 14px;
@@ -43,10 +50,10 @@ body {
   transition: background 0.12s ease;
 }
 
-.tarjeta-plantilla:hover { background: #eff6fc; border-left-color: #2b579a; }
-.tarjeta-plantilla:focus { outline: 2px solid #2b579a; outline-offset: 1px; }
+.tarjeta-plantilla:hover { background: #FBEDED; border-left-color: #8E2222; }
+.tarjeta-plantilla:focus { outline: 2px solid #8E2222; outline-offset: 1px; }
 
-.tarjeta-id { font-weight: 600; color: #1f4e79; font-size: 13px; }
+.tarjeta-id { font-weight: 600; color: #A12A2A; font-size: 13px; }
 .tarjeta-desc { color: #605e5c; font-size: 13px; margin-top: 2px; }
 
 /* --- Cabecera del formulario --- */
@@ -67,15 +74,15 @@ body {
   height: 30px;
   cursor: pointer;
   font-size: 15px;
-  color: #1f4e79;
+  color: #A12A2A;
   flex-shrink: 0;
 }
 
-.btn-icono:hover { background: #eff6fc; }
+.btn-icono:hover { background: #FBEDED; }
 
 .badge {
   display: inline-block;
-  background: #1f4e79;
+  background: #A12A2A;
   color: #ffffff;
   font-weight: 600;
   font-size: 12px;
@@ -121,8 +128,8 @@ body {
 .campo input:focus,
 .campo textarea:focus {
   outline: none;
-  border-color: #2b579a;
-  box-shadow: 0 0 0 1px #2b579a;
+  border-color: #8E2222;
+  box-shadow: 0 0 0 1px #8E2222;
 }
 
 .campo.invalido input,
@@ -155,14 +162,14 @@ body {
   padding: 6px 12px;
   font-size: 12px;
   background: #ffffff;
-  color: #1f4e79;
+  color: #A12A2A;
   border-color: #8a8886;
 }
 
-.btn-secundario:hover { background: #eff6fc; border-color: #2b579a; }
+.btn-secundario:hover { background: #FBEDED; border-color: #8E2222; }
 
-.btn-primario { background: #1f4e79; color: #ffffff; border-color: #1f4e79; }
-.btn-primario:hover { background: #2b579a; }
+.btn-primario { background: #A12A2A; color: #ffffff; border-color: #A12A2A; }
+.btn-primario:hover { background: #8E2222; }
 .btn-primario:disabled { background: #c8c6c4; border-color: #c8c6c4; cursor: not-allowed; }
 
 /* --- Vista previa --- */
@@ -190,8 +197,8 @@ body {
 .campo input#preview-to:focus,
 .campo input#preview-cc:focus {
   outline: none;
-  border-color: #2b579a;
-  box-shadow: 0 0 0 1px #2b579a;
+  border-color: #8E2222;
+  box-shadow: 0 0 0 1px #8E2222;
 }
 
 .preview-valor {
