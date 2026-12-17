@@ -13,6 +13,13 @@
   /* ---------------------------------------------------------- utilidades */
   function $(id) { return document.getElementById(id); }
 
+  function escribe(id, valor) {
+    var el = $(id);
+    if (!el) return;
+    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") el.value = valor;
+    else el.textContent = valor;
+  }
+
   function mostrarPaso(nombre) {
     var pasos = document.querySelectorAll(".paso");
     for (var i = 0; i < pasos.length; i++) pasos[i].classList.remove("activo");
@@ -212,8 +219,13 @@
     var to = sustituir(plantillaActual.to, valores);
     var cc = sustituir(plantillaActual.cc, valores);
 
-    $("preview-asunto").textContent = asunto;
-    $("preview-to").textContent = to + (cc ? " | CC: " + cc : "");
+    escribe("preview-asunto", asunto);
+    escribe("preview-to", to);
+    escribe("preview-cc", cc);
+
+    /* El bloque CC solo se muestra si la plantilla define alguno. */
+    var bloqueCC = $("bloque-cc");
+    if (bloqueCC) bloqueCC.style.display = cc ? "block" : "none";
     $("preview-cuerpo").textContent = cuerpo;
 
     /* HTML del correo: parrafos y vinetas simples */
@@ -258,6 +270,21 @@
     var btn = $("btn-insertar");
     btn.disabled = true;
 
+    /* El usuario puede haber editado el asunto y los destinatarios. */
+    var campoAsunto = $("preview-asunto");
+    var asuntoFinal = campoAsunto ? campoAsunto.value : plantillaActual._asuntoResuelto;
+    if (!asuntoFinal || asuntoFinal.trim() === "") {
+      mensaje("msg-preview", "El asunto no puede quedar vacio.", "err");
+      btn.disabled = false;
+      return;
+    }
+    plantillaActual._asuntoResuelto = asuntoFinal.trim();
+
+    var campoTo = $("preview-to");
+    var campoCc = $("preview-cc");
+    plantillaActual._toResuelto = campoTo ? campoTo.value.trim() : plantillaActual._toResuelto;
+    plantillaActual._ccResuelto = campoCc ? campoCc.value.trim() : plantillaActual._ccResuelto;
+
     if (typeof Office === "undefined" || !Office.context || !Office.context.mailbox) {
       /* Fuera de Outlook: modo prueba. */
       mensaje("msg-preview",
@@ -293,6 +320,49 @@
     );
   }
 
+  /* --------------------------------------------- copiar destinatarios */
+  function copiarDestinatarios() {
+    var to = $("preview-to").value.trim();
+    var cc = $("preview-cc") ? $("preview-cc").value.trim() : "";
+    var texto = to + (cc ? "; " + cc : "");
+
+    if (!texto) {
+      mensaje("msg-preview", "No hay destinatarios que copiar.", "err");
+      return;
+    }
+
+    function confirmar() {
+      mensaje("msg-preview",
+        "Destinatarios copiados. Peguelos en el campo Para del correo.", "ok");
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(confirmar, function () {
+        copiarConTextarea(texto, confirmar);
+      });
+    } else {
+      copiarConTextarea(texto, confirmar);
+    }
+  }
+
+  /* Metodo alternativo para entornos donde el portapapeles no esta disponible. */
+  function copiarConTextarea(texto, alTerminar) {
+    var ta = document.createElement("textarea");
+    ta.value = texto;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      alTerminar();
+    } catch (e) {
+      mensaje("msg-preview",
+        "No se pudo copiar automaticamente. Seleccione y copie el texto a mano.", "err");
+    }
+    document.body.removeChild(ta);
+  }
+
   /* ------------------------------------------------------------ arranque */
   function iniciar() {
     pintarSelector();
@@ -300,6 +370,7 @@
     $("btn-atras2").addEventListener("click", function () { mostrarPaso("formulario"); });
     $("btn-preview").addEventListener("click", irAPreview);
     $("btn-insertar").addEventListener("click", insertarEnOutlook);
+    $("btn-copiar-to").addEventListener("click", copiarDestinatarios);
   }
 
   if (typeof Office !== "undefined" && Office.onReady) {
