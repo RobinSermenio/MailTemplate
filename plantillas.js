@@ -23,27 +23,30 @@ var CAMPOS = [
   { nombre: "Aditamentos", tipo: "texto-largo", etiqueta: "Aditamentos",
     ayuda: "Accesorios o complementos" },
   { nombre: "Fecha requerida", tipo: "fecha", etiqueta: "Fecha requerida",
-    ayuda: "Fecha en que se necesita el bien o servicio" }
+    ayuda: "Fecha en que se necesita el bien o servicio" },
+  { nombre: "Capturas", tipo: "archivos", etiqueta: "Capturas / Documentacion",
+    ayuda: "Capturas o documentacion de referencia" }
 ];
 
 var PLANTILLAS = [
   {
     id: "RFQ",
     descripcion: "Solicitud de cotizacion",
-    asunto: "RFQ - {Modelo} - {Fecha requerida}",
+    asunto: "RFQ - ",
     to: "robin.sermeno@tegraglobal.com; elizabeth.blanco@tegraglobal.com",
     cc: "",
     estado: "Activa",
     /* obligatoriedad por tipo de solicitud */
     campos: {
       "Justificante 1": "Obligatorio",
-      "Justificante 2": "Opcional",
-      "Justificante 3": "Opcional",
+      "Justificante 2": "Obligatorio",
+      "Justificante 3": "Obligatorio",
       "Modelo": "Obligatorio",
       "Informacion Tecnica": "Obligatorio",
       "Requisitos especiales": "Opcional",
       "Aditamentos": "Opcional",
-      "Fecha requerida": "Obligatorio"
+      "Fecha requerida": "Obligatorio",
+      "Capturas": "Opcional"
     },
     cuerpo:
       "Buen dia,\n\n" +
@@ -58,26 +61,27 @@ var PLANTILLAS = [
       "- Requisitos especiales: {Requisitos especiales}\n" +
       "- Aditamentos: {Aditamentos}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: Insertar capturas de referencias disponibles.\n\n" +
+      "Imagenes / Documentacion: {Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de cotizacion.\n\n" +
       "Saludos cordiales."
   },
   {
     id: "RFB",
     descripcion: "Solicitud de compra",
-    asunto: "RFB - {Modelo} - {Fecha requerida}",
+    asunto: "RFB - ",
     to: "robin.sermeno@tegraglobal.com; elizabeth.blanco@tegraglobal.com",
     cc: "",
     estado: "Activa",
     campos: {
       "Justificante 1": "Obligatorio",
-      "Justificante 2": "Opcional",
-      "Justificante 3": "Opcional",
+      "Justificante 2": "Obligatorio",
+      "Justificante 3": "Obligatorio",
       "Modelo": "Obligatorio",
       "Informacion Tecnica": "Obligatorio",
       "Requisitos especiales": "Obligatorio",
       "Aditamentos": "No aplica",
-      "Fecha requerida": "Obligatorio"
+      "Fecha requerida": "Obligatorio",
+      "Capturas": "Opcional"
     },
     cuerpo:
       "Buen dia,\n\n" +
@@ -91,26 +95,27 @@ var PLANTILLAS = [
       "- Informacion tecnica: {Informacion Tecnica}\n" +
       "- Requisitos especiales: {Requisitos especiales}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: Insertar capturas de referencias disponibles.\n\n" +
+      "Imagenes / Documentacion: {Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de compra.\n\n" +
       "Saludos cordiales."
   },
   {
     id: "RFR",
     descripcion: "Solicitud de alquiler",
-    asunto: "RFR - {Modelo} - {Fecha requerida}",
+    asunto: "RFR - ",
     to: "robin.sermeno@tegraglobal.com; elizabeth.blanco@tegraglobal.com",
     cc: "",
     estado: "Activa",
     campos: {
       "Justificante 1": "Obligatorio",
-      "Justificante 2": "Opcional",
-      "Justificante 3": "Opcional",
+      "Justificante 2": "Obligatorio",
+      "Justificante 3": "Obligatorio",
       "Modelo": "Obligatorio",
       "Informacion Tecnica": "Obligatorio",
       "Requisitos especiales": "Obligatorio",
       "Aditamentos": "Opcional",
-      "Fecha requerida": "Obligatorio"
+      "Fecha requerida": "Obligatorio",
+      "Capturas": "Opcional"
     },
     cuerpo:
       "Buen dia,\n\n" +
@@ -125,7 +130,7 @@ var PLANTILLAS = [
       "- Requisitos especiales: {Requisitos especiales}\n" +
       "- Aditamentos: {Aditamentos}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: Insertar capturas de referencias disponibles.\n\n" +
+      "Imagenes / Documentacion: {Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de alquiler.\n\n" +
       "Saludos cordiales."
   }
