@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEGRA Mail Templates</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body class="ms-font-m">
+  <div id="app">
+
+    <!-- Paso 1: selector de plantilla -->
+    <section id="paso-selector" class="paso activo">
+      <h1 class="titulo">TEGRA Mail Templates</h1>
+      <p class="subtitulo">Seleccione el tipo de solicitud</p>
+      <div id="lista-plantillas" class="lista-plantillas"></div>
+      <p id="msg-selector" class="msg"></p>
+    </section>
+
+    <!-- Paso 2: formulario -->
+    <section id="paso-formulario" class="paso">
+      <div class="cabecera-form">
+        <button id="btn-atras" class="btn-icono" title="Volver">&larr;</button>
+        <div>
+          <div id="form-id" class="badge">RFQ</div>
+          <div id="form-desc" class="subtitulo">Solicitud</div>
+        </div>
+      </div>
+      <form id="form-campos"></form>
+      <div class="acciones">
+        <button id="btn-preview" class="btn btn-primario" type="button">Vista previa</button>
+      </div>
+      <p id="msg-form" class="msg"></p>
+    </section>
+
+    <!-- Paso 3: vista previa -->
+    <section id="paso-preview" class="paso">
+      <div class="cabecera-form">
+        <button id="btn-atras2" class="btn-icono" title="Volver">&larr;</button>
+        <div class="subtitulo">Vista previa del correo</div>
+      </div>
+      <div class="campo">
+        <label>Asunto</label>
+        <div id="preview-asunto" class="preview-valor"></div>
+      </div>
+      <div class="campo">
+        <label>Para</label>
+        <div id="preview-to" class="preview-valor"></div>
+      </div>
+      <div class="campo">
+        <label>Cuerpo</label>
+        <pre id="preview-cuerpo" class="preview-cuerpo"></pre>
+      </div>
+      <div class="acciones">
+        <button id="btn-insertar" class="btn btn-primario">Insertar en Outlook</button>
+      </div>
+      <p id="msg-preview" class="msg"></p>
+    </section>
+
+  </div>
+  <script src="plantillas.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
