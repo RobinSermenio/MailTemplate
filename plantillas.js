@@ -1,10 +1,6 @@
 /*
- * TEGRA Mail Templates - definicion de plantillas
- * -------------------------------------------------
- * Este bloque es el equivalente en codigo de Plantillas_Corporativas.xlsx.
- * Para cambiar un texto: edite aqui y vuelva a subir el complemento.
- * Cuando TI autorice el despliegue corporativo, este objeto se sustituye
- * por una llamada a la lista de SharePoint, sin tocar el resto del codigo.
+ * TEGRA Mail Templates - definitivoooo
+
  */
 
 var CAMPOS = [
