@@ -134,20 +134,6 @@
       label.appendChild(ayuda);
       div.appendChild(label);
 
-      if (campo.tipo === "archivos") {
-        var panel = document.createElement("div");
-        panel.className = "panel-archivos";
-        panel.innerHTML =
-          '<p class="texto-archivos">Adjunte las capturas o documentos al correo ' +
-          'despues de insertarlo en Outlook.</p>' +
-          '<button type="button" class="btn btn-secundario" id="btn-adjuntar">' +
-          'Adjuntar en Outlook</button>' +
-          '<p class="msg" id="msg-adjuntar"></p>';
-        div.appendChild(panel);
-        form.appendChild(div);
-        return;
-      }
-
       var input;
       if (campo.tipo === "texto-largo") {
         input = document.createElement("textarea");
@@ -186,8 +172,6 @@
       var div = document.querySelector('[data-campo="' + campo.nombre + '"][class="campo"]')
              || document.querySelector('.campo[data-campo="' + campo.nombre + '"]');
       if (!div) return;
-      if (campo.tipo === "archivos") return;   /* se adjuntan en Outlook, no se validan aqui */
-
       var input = document.getElementById("inp-" + campo.nombre);
       var valor = input ? input.value.trim() : "";
       var obligatorio = plantillaActual.campos[campo.nombre] === "Obligatorio";
@@ -217,10 +201,6 @@
   function recogerValores() {
     var datos = {};
     camposAplicables(plantillaActual).forEach(function (campo) {
-      if (campo.tipo === "archivos") {
-        datos[campo.nombre] = "Adjunto en el correo";
-        return;
-      }
       var input = document.getElementById("inp-" + campo.nombre);
       var v = input ? input.value.trim() : "";
       datos[campo.nombre] = v;
@@ -340,25 +320,6 @@
     );
   }
 
-  /* ------------------------------------------------ adjuntar archivos */
-  /* Office.js no permite adjuntar archivos desde el panel de tareas: no existe
-     una API para ello. Lo que si se puede es dejar el recordatorio en el cuerpo
-     y abrir la ventana de redaccion lista para adjuntar. */
-  function adjuntarEnOutlook() {
-    var msg = $("msg-adjuntar");
-
-    function aviso(texto, tipo) {
-      if (msg) { msg.textContent = texto; msg.className = "msg " + (tipo || ""); }
-    }
-
-    if (typeof Office === "undefined" || !Office.context || !Office.context.mailbox) {
-      aviso("Fuera de Outlook no se pueden adjuntar archivos.", "info");
-      return;
-    }
-
-    aviso("Use el boton Adjuntar archivo de la cinta de Outlook para anadir las capturas.", "ok");
-  }
-
   /* --------------------------------------------- copiar destinatarios */
   function copiarDestinatarios() {
     var to = $("preview-to").value.trim();
@@ -411,11 +372,6 @@
     $("btn-insertar").addEventListener("click", insertarEnOutlook);
     $("btn-copiar-to").addEventListener("click", copiarDestinatarios);
 
-    /* El boton de adjuntar se crea con el formulario, asi que se engancha
-       con delegacion: sigue funcionando en cada plantilla. */
-    document.addEventListener("click", function (ev) {
-      if (ev.target && ev.target.id === "btn-adjuntar") adjuntarEnOutlook();
-    });
   }
 
   if (typeof Office !== "undefined" && Office.onReady) {

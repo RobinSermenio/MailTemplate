@@ -24,8 +24,8 @@ var CAMPOS = [
     ayuda: "Accesorios o complementos" },
   { nombre: "Fecha requerida", tipo: "fecha", etiqueta: "Fecha requerida",
     ayuda: "Fecha en que se necesita el bien o servicio" },
-  { nombre: "Capturas", tipo: "archivos", etiqueta: "Capturas / Documentacion",
-    ayuda: "Capturas o documentacion de referencia" }
+  { nombre: "Capturas", tipo: "texto-largo", etiqueta: "Capturas / Documentacion",
+    ayuda: "Pegue aqui las capturas (Ctrl+V) o describa la documentacion de referencia" }
 ];
 
 var PLANTILLAS = [
@@ -61,7 +61,7 @@ var PLANTILLAS = [
       "- Requisitos especiales: {Requisitos especiales}\n" +
       "- Aditamentos: {Aditamentos}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: {Capturas}\n\n" +
+      "Imagenes / Documentacion:\n{Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de cotizacion.\n\n" +
       "Saludos cordiales."
   },
@@ -95,7 +95,7 @@ var PLANTILLAS = [
       "- Informacion tecnica: {Informacion Tecnica}\n" +
       "- Requisitos especiales: {Requisitos especiales}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: {Capturas}\n\n" +
+      "Imagenes / Documentacion:\n{Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de compra.\n\n" +
       "Saludos cordiales."
   },
@@ -130,7 +130,7 @@ var PLANTILLAS = [
       "- Requisitos especiales: {Requisitos especiales}\n" +
       "- Aditamentos: {Aditamentos}\n\n" +
       "Fecha requerida: {Fecha requerida}\n\n" +
-      "Imagenes / Documentacion: {Capturas}\n\n" +
+      "Imagenes / Documentacion:\n{Capturas}\n\n" +
       "Agradezco su apoyo para continuar con el proceso de alquiler.\n\n" +
       "Saludos cordiales."
   }
